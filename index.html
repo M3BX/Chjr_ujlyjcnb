@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор срока годности</title>
+    <link href="https://cdn.jsdelivr.net/npm/@fontsource/inter@5/index.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <h1>📅 Калькулятор срока годности</h1>
+    <p class="subtitle">Выберите дату кликом или введите вручную</p>
+
+    <div class="controls">
+        <div class="control-group">
+            <label for="productionDate">Дата производства</label>
+            <input type="date" id="productionDate">
+        </div>
+        <div class="control-group">
+            <label for="shelfDays">Срок годности (дней)</label>
+            <div class="input-wrapper">
+                <input type="number" id="shelfDays" min="1" value="14">
+                <div class="history-btns" id="historyBtns"></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="calendar-wrapper" id="calendarWrapper"></div>
+
+    <div class="info-bar" id="infoBar"></div>
+
+    <div class="legend">
+        <div class="legend-item"><div class="legend-dot blue"></div>Дата производства</div>
+        <div class="legend-item"><div class="legend-dot green"></div>Годен</div>
+        <div class="legend-item"><div class="legend-dot orange"></div>Последний день</div>
+        <div class="legend-item"><div class="legend-dot red"></div>Просрочен</div>
+        <div class="legend-item"><div class="legend-dot gray"></div>Вне диапазона</div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

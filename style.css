@@ -1,0 +1,255 @@
+:root {
+    --bg: #0b1120;
+    --card: #151e32;
+    --border: #2a3550;
+    --text: #e2e8f0;
+    --text-dim: #64748b;
+    --valid: #10b981;
+    --valid-bg: rgba(16, 185, 129, 0.18);
+    --expired: #ef4444;
+    --expired-bg: rgba(239, 68, 68, 0.18);
+    --selected: #3b82f6;
+    --selected-bg: rgba(59, 130, 246, 0.25);
+    --last-valid: #d97706;
+    --last-valid-bg: rgba(217, 119, 6, 0.25);
+    --radius: 12px;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 16px;
+}
+
+h1 {
+    font-size: 1.6rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    background: linear-gradient(135deg, #60a5fa, #a78bfa);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+    color: var(--text-dim);
+    font-size: 0.9rem;
+    margin-bottom: 24px;
+    text-align: center;
+}
+
+.controls {
+    display: flex;
+    align-items: flex-end;
+    gap: 12px;
+    margin-bottom: 24px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.control-group label {
+    font-size: 0.75rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-weight: 600;
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.control-group input[type="date"],
+.control-group input[type="number"] {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 10px 14px;
+    border-radius: var(--radius);
+    font-size: 1rem;
+    font-family: inherit;
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.control-group input:focus {
+    border-color: var(--selected);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+}
+
+.control-group input[type="date"] { width: 170px; }
+.control-group input[type="number"] { width: 110px; }
+
+.history-btns {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.hist-btn {
+    background: var(--border);
+    color: var(--text);
+    border: none;
+    padding: 8px 12px;
+    border-radius: var(--radius);
+    font-size: 0.85rem;
+    font-family: inherit;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.hist-btn:hover {
+    background: var(--selected);
+    color: #fff;
+    transform: translateY(-1px);
+}
+
+.calendar-wrapper {
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+    max-width: 1080px;
+}
+
+.month-block {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 16px;
+    flex: 1;
+    min-width: 260px;
+    max-width: 340px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.25);
+    border: 1px solid var(--border);
+}
+
+.month-title {
+    font-size: 1rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+    text-align: center;
+    color: #cbd5e1;
+    letter-spacing: 0.02em;
+}
+
+.weekday-header {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+    margin-bottom: 6px;
+}
+
+.weekday-header span {
+    text-align: center;
+    font-size: 0.65rem;
+    color: var(--text-dim);
+    text-transform: uppercase;
+    padding: 4px 0;
+}
+
+.days-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 4px;
+}
+
+.day-cell {
+    aspect-ratio: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.15s ease;
+    position: relative;
+    border: 2px solid transparent;
+}
+
+.day-cell:hover:not(.empty) {
+    background: rgba(255,255,255,0.08);
+    transform: scale(1.08);
+    z-index: 2;
+}
+
+.day-cell.empty { cursor: default; visibility: hidden; }
+
+.day-cell.today-marker {
+    box-shadow: 0 0 0 2px var(--selected) inset;
+}
+
+.day-cell.selected {
+    background: var(--selected-bg);
+    border-color: var(--selected);
+    color: #bfdbfe;
+    font-weight: 700;
+}
+
+.day-cell.valid { background: var(--valid-bg); color: #d1fae5; }
+.day-cell.expired { background: var(--expired-bg); color: #fecaca; opacity: 0.85; }
+.day-cell.last-valid { background: var(--last-valid-bg); color: #fef3c7; font-weight: 700; }
+
+.info-bar {
+    margin-top: 20px;
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 14px 20px;
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    max-width: 1080px;
+    width: 100%;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+    border: 1px solid var(--border);
+}
+
+.info-item { display: flex; flex-direction: column; align-items: center; gap: 3px; }
+.info-label { font-size: 0.7rem; color: var(--text-dim); text-transform: uppercase; }
+.info-value { font-size: 1.05rem; font-weight: 700; }
+.info-value.valid { color: var(--valid); }
+.info-value.expired-val { color: var(--expired); }
+.info-value.selected-val { color: var(--selected); }
+.info-value.days-left { color: #fbbf24; }
+
+.legend {
+    margin-top: 14px;
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.legend-item { display: flex; align-items: center; gap: 6px; font-size: 0.72rem; color: var(--text-dim); }
+.legend-dot { width: 12px; height: 12px; border-radius: 4px; }
+.legend-dot.blue { background: var(--selected); }
+.legend-dot.green { background: var(--valid); }
+.legend-dot.orange { background: var(--last-valid); }
+.legend-dot.red { background: var(--expired); opacity: 0.8; }
+.legend-dot.gray { background: var(--text-dim); opacity: 0.3; }
+
+@media (max-width: 700px) {
+    h1 { font-size: 1.3rem; }
+    .month-block { min-width: 100%; padding: 12px; }
+    .day-cell { font-size: 0.78rem; }
+    .controls { flex-direction: column; width: 100%; align-items: stretch; }
+    .control-group input[type="date"], .control-group input[type="number"] { width: 100%; }
+    .info-bar { flex-direction: column; align-items: center; }
+}
